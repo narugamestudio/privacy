@@ -388,7 +388,8 @@ function apply(lang) {
   document.getElementById("l_terms").href = ko ? "../terms.html" : "../terms_en.html";
   document.getElementById("l_delete").href = ko ? "../delete.html" : "../delete_en.html";
   document.getElementById("lang").value = lang;
-  document.querySelectorAll("[data-guide]").forEach(el => { el.hidden = !ko; });
+  const GUIDE = {"ko":["guide/?lang=ko","게임 공략"],"en":["guide/en.html","Guide"],"ja":["guide/ja.html","攻略"],"zh-Hans":["guide/zh-Hans.html","游戏攻略"],"zh-Hant":["guide/zh-Hant.html","遊戲攻略"]}[lang];
+  document.querySelectorAll("[data-guide]").forEach(el => { el.hidden = false; el.href = GUIDE[0]; el.textContent = "📖 " + GUIDE[1]; });
   const v = document.getElementById("intro");
   if (v) for (const t of v.textTracks) t.mode = (t.language === lang) ? "showing" : "disabled";
 }
