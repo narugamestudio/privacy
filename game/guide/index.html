@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>게임 공략 - 이세계용병단 : 피의 서곡</title>
+<meta name="author" content="NARU Game Studio">
+<meta name="description" content="이세계용병단 : 피의 서곡 초보자 공략. 전투력을 올리는 방법과 성장·장비·연구·스킬·주점·모험·승급·명예·문양 등 모든 콘텐츠를 실제 게임 화면과 함께 쉽게 설명합니다.">
+<meta property="og:title" content="게임 공략 - 이세계용병단 : 피의 서곡">
+<meta property="og:description" content="최고 전투력의 용병단장이 되는 법, 한눈에 정리했습니다.">
+<meta property="og:image" content="https://narugamestudio.github.io/privacy/game/img/hero.jpg">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0c0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0c0a09; --card:#1b1612; --card2:#231c16; --line:#3a2e22;
+    --fg:#ece3d3; --muted:#a8998a; --gold:#d9b46a; --gold2:#f3d99a; --red:#b3262a; --red2:#e0504c;
+    --atk:#e2574c; --hp:#4fbf7a; --mul:#b48cff;
+    --sans:"Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --serif:"Noto Serif KR", serif;
+  }
+  * { box-sizing:border-box; }
+  @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+  html { scroll-padding-top:110px; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.75 var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden; word-break:keep-all; overflow-wrap:anywhere; }
+  img { max-width:100%; height:auto; display:block; }
+  a { color:var(--gold); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 16px; }
+  b { color:#fff; }
+
+  /* 상단 */
+  .top { position:sticky; top:0; z-index:10; background:rgba(12,10,9,.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid rgba(217,180,106,.15); }
+  .top .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; height:56px; }
+  .brand { font-family:var(--serif); font-weight:900; color:var(--gold2); text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .top nav { display:flex; gap:18px; font-size:.9rem; margin-left:auto; align-items:center; }
+  .top nav a { color:var(--muted); text-decoration:none; white-space:nowrap; }
+  .top nav a:hover { color:var(--gold2); }
+  .top nav a.on { color:var(--gold2); font-weight:700; }
+  .btn-dl { flex:0 0 auto; padding:7px 14px; border-radius:999px; background:linear-gradient(180deg,#c9302f,#8e1b1d); color:#fff; border:1px solid var(--red2); font-weight:700; font-size:.85rem; text-decoration:none; white-space:nowrap; }
+  @media (max-width:760px) { .top nav { display:none; } }
+
+  /* 목차 바 */
+  .toc { position:sticky; top:56px; z-index:9; background:rgba(20,16,13,.95); border-bottom:1px solid var(--line); }
+  .toc .wrap { display:flex; gap:6px; overflow-x:auto; padding-top:8px; padding-bottom:8px; scrollbar-width:none; }
+  .toc .wrap::-webkit-scrollbar { display:none; }
+  .toc a { flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; color:var(--muted); text-decoration:none; font-size:.85rem; background:var(--card); }
+  .toc a img { width:20px; height:20px; }
+  .toc a:hover, .toc a.on { color:var(--gold2); border-color:var(--gold); }
+
+  /* 머리말 */
+  .head { padding:44px 0 8px; text-align:center; }
+  .eyebrow { color:var(--red); font-weight:700; letter-spacing:.2em; font-size:.8rem; }
+  h1 { font-family:var(--serif); font-weight:900; font-size:clamp(1.8rem, 6vw, 2.6rem); margin:6px 0 10px; color:#fff; line-height:1.3; }
+  .head p { color:var(--muted); max-width:700px; margin:0 auto; }
+
+  /* ===== 한눈에 보기 (인포그래픽) ===== */
+  .info-board { margin:28px auto 0; background:radial-gradient(ellipse at 50% 0%, #2a1d14 0%, #15110e 60%); border:1px solid rgba(217,180,106,.35); border-radius:22px; padding:28px 20px 24px; box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.6); position:relative; overflow:hidden; }
+  .info-board::before { content:""; position:absolute; inset:0; background:url(../img/hero.jpg) center 20%/cover; opacity:.08; pointer-events:none; }
+  .info-board > * { position:relative; }
+  .ib-title { text-align:center; font-family:var(--serif); font-weight:900; color:var(--gold2); font-size:clamp(1.25rem, 4.6vw, 1.7rem); margin:0; }
+  .ib-sub { text-align:center; color:var(--muted); font-size:.92rem; margin:4px 0 22px; }
+
+  .formula { display:grid; grid-template-columns:1fr auto 1fr auto 1.1fr; align-items:stretch; gap:12px; }
+  .formula .op { align-self:center; }
+  .pillar { display:flex; flex-direction:column; justify-content:center; }
+  .pillar { border-radius:16px; padding:16px 14px; text-align:center; border:1px solid; }
+  .pillar.atk { background:linear-gradient(180deg, rgba(226,87,76,.22), rgba(226,87,76,.06)); border-color:rgba(226,87,76,.55); }
+  .pillar.hp  { background:linear-gradient(180deg, rgba(79,191,122,.22), rgba(79,191,122,.06)); border-color:rgba(79,191,122,.55); }
+  .pillar.cp  { background:linear-gradient(180deg, rgba(243,217,154,.28), rgba(217,180,106,.08)); border-color:var(--gold); box-shadow:0 0 30px rgba(217,180,106,.25); }
+  .pillar img { width:54px; height:54px; margin:0 auto 6px; }
+  .pillar h3 { margin:0; font-family:var(--serif); font-size:1.15rem; color:#fff; }
+  .pillar.atk h3 { color:#ffb0a8; } .pillar.hp h3 { color:#a9f0c4; } .pillar.cp h3 { color:var(--gold2); font-size:1.35rem; }
+  .pillar p { margin:6px 0 0; font-size:.82rem; color:#d8cdbc; line-height:1.55; }
+  .op { font-family:var(--serif); font-weight:900; font-size:2rem; color:var(--gold); text-align:center; }
+  .ib-note { margin:14px auto 0; max-width:760px; text-align:center; font-size:.9rem; color:#d8cdbc; background:rgba(0,0,0,.35); border:1px dashed rgba(217,180,106,.35); border-radius:12px; padding:10px 14px; }
+  .ib-note b { color:var(--gold2); }
+
+  .ib-h { margin:28px 0 12px; display:flex; align-items:center; gap:10px; color:var(--gold2); font-family:var(--serif); font-weight:900; font-size:1.1rem; }
+  .ib-h::after { content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(217,180,106,.5), transparent); }
+  .ib-h span.n { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--red); color:#fff; font-family:var(--sans); font-size:.85rem; }
+
+  /* 성장 요소 지도 */
+  .srcs { display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; }
+  .src { display:block; text-decoration:none; color:inherit; background:rgba(27,22,18,.92); border:1px solid var(--line); border-radius:14px; padding:12px 10px 10px; text-align:center; transition:border-color .15s, transform .15s; }
+  .src:hover { border-color:var(--gold); transform:translateY(-2px); }
+  .src img { width:46px; height:46px; margin:0 auto 4px; }
+  .src small b { display:inline; font-size:inherit; }
+  .src > b { display:block; font-size:.95rem; color:#fff; }
+  .src small { display:block; color:var(--muted); font-size:.75rem; line-height:1.45; margin-top:2px; }
+  .src .tags { display:flex; gap:4px; justify-content:center; margin-top:7px; flex-wrap:wrap; }
+  .t { font-size:.68rem; padding:1px 7px; border-radius:999px; font-weight:700; letter-spacing:.02em; }
+  .t.a { background:rgba(226,87,76,.25); color:#ffb0a8; border:1px solid rgba(226,87,76,.5); }
+  .t.h { background:rgba(79,191,122,.22); color:#a9f0c4; border:1px solid rgba(79,191,122,.5); }
+  .t.m { background:rgba(180,140,255,.22); color:#dccbff; border:1px solid rgba(180,140,255,.55); }
+  .src.big { grid-column:span 2; background:linear-gradient(135deg, rgba(180,140,255,.18), rgba(27,22,18,.95) 60%); border-color:rgba(180,140,255,.55); }
+  .legend { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:10px; font-size:.8rem; color:var(--muted); }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+
+  /* 성장 순환 */
+  .loop { display:grid; grid-template-columns:repeat(4, 1fr); gap:0; counter-reset:step; }
+  .lp { position:relative; text-align:center; padding:0 8px; }
+  .lp .ic { width:74px; height:74px; margin:0 auto 8px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 50% 35%, #3a2a18, #17120e); border:2px solid var(--gold); box-shadow:0 0 0 5px rgba(217,180,106,.12); }
+  .lp .ic img { width:46px; height:46px; }
+  .lp b { display:block; color:var(--gold2); }
+  .lp small { display:block; color:#d8cdbc; font-size:.8rem; line-height:1.5; }
+  .lp:not(:last-child)::after { content:"▶"; position:absolute; top:28px; right:-9px; color:var(--red2); font-size:1rem; }
+  .loop-back { text-align:center; margin-top:10px; font-size:.85rem; color:var(--gold); }
+
+  /* 단계별 로드맵 */
+  .road { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+  .rd { background:rgba(27,22,18,.92); border:1px solid var(--line); border-radius:16px; padding:14px 14px 12px; border-top:3px solid var(--gold); }
+  .rd:nth-child(2) { border-top-color:var(--red2); }
+  .rd:nth-child(3) { border-top-color:var(--mul); }
+  .rd .when { font-size:.75rem; letter-spacing:.12em; color:var(--muted); font-weight:700; }
+  .rd h4 { margin:2px 0 8px; font-family:var(--serif); color:#fff; font-size:1.1rem; }
+  .rd ol { margin:0; padding-left:20px; font-size:.86rem; color:#d8cdbc; }
+  .rd li { margin:3px 0; }
+
+  @media (max-width:820px) {
+    .formula { grid-template-columns:1fr auto 1fr; }
+    .formula .op.eq { grid-column:1 / -1; transform:rotate(90deg); line-height:1; }
+    .formula .pillar.cp { grid-column:1 / -1; }
+    .srcs { grid-template-columns:repeat(3, 1fr); }
+    .src.big { grid-column:span 3; }
+    .loop { grid-template-columns:repeat(2, 1fr); row-gap:18px; }
+    .lp:nth-child(2)::after { content:"▼"; right:auto; left:50%; top:auto; bottom:-17px; transform:translateX(-50%); }
+    .lp:nth-child(3)::after { content:"◀"; right:auto; left:-9px; }
+    .lp:nth-child(3) { order:4; } .lp:nth-child(4) { order:3; }
+    .lp:nth-child(4)::after { display:none; }
+    .road { grid-template-columns:1fr; }
+  }
+  @media (max-width:420px) { .srcs { grid-template-columns:repeat(2, 1fr); } .src.big { grid-column:span 2; } }
+
+  /* 하루 루틴 */
+  .daily { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin-top:8px; }
+  .chk { display:flex; gap:10px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .chk::before { content:"✔"; flex:0 0 22px; height:22px; border-radius:6px; display:grid; place-items:center; background:var(--red); color:#fff; font-size:.8rem; margin-top:2px; }
+  .chk p { margin:0; font-size:.92rem; color:#d8cdbc; }
+  @media (max-width:720px) { .daily { grid-template-columns:1fr; } }
+
+  /* 본문 섹션 */
+  section { padding:56px 0 8px; }
+  .sec-head { text-align:center; margin-bottom:12px; }
+  h2 { font-family:var(--serif); font-weight:900; font-size:clamp(1.5rem, 5vw, 2rem); margin:6px 0 8px; color:#fff; line-height:1.35; }
+  .sec-head p { color:var(--muted); max-width:680px; margin:0 auto; }
+  .divider { height:1px; background:linear-gradient(90deg, transparent, rgba(217,180,106,.4), transparent); margin-top:48px; }
+
+  .g { display:grid; grid-template-columns:minmax(0,280px) minmax(0,1fr); gap:36px; align-items:start; padding:30px 0; border-bottom:1px solid rgba(58,46,34,.6); }
+  .g:last-child { border-bottom:0; }
+  .g.rev { grid-template-columns:minmax(0,1fr) minmax(0,280px); }
+  .g.rev .shots { order:2; }
+  .shots { display:grid; gap:10px; }
+  .shots.two { grid-template-columns:1fr 1fr; }
+  .g:has(.shots.two) { grid-template-columns:minmax(0,430px) minmax(0,1fr); }
+  .g.rev:has(.shots.two) { grid-template-columns:minmax(0,1fr) minmax(0,430px); }
+  .shots img { aspect-ratio:1/2; object-fit:contain; border-radius:16px; border:1px solid var(--line); box-shadow:0 14px 40px rgba(0,0,0,.6), 0 0 0 4px #0f0c0a, 0 0 0 5px rgba(217,180,106,.22); width:100%; background:#000; }
+  .shots figcaption { text-align:center; color:var(--muted); font-size:.78rem; margin-top:4px; }
+  .shots figure { margin:0; }
+  .g .tag { display:inline-flex; align-items:center; gap:8px; color:var(--red2); font-weight:700; font-size:.8rem; letter-spacing:.1em; }
+  .g .tag img { width:28px; height:28px; }
+  .g h3 { font-family:var(--serif); font-size:clamp(1.25rem, 4.2vw, 1.6rem); margin:4px 0 10px; color:var(--gold2); line-height:1.4; }
+  .g h3 .tags { display:inline-flex; gap:4px; vertical-align:4px; margin-left:6px; }
+  .g p { margin:0 0 10px; color:#d8cdbc; }
+  .qa { margin:12px 0 0; display:grid; gap:8px; }
+  .qa div { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px; }
+  .qa dt { color:var(--gold); font-weight:700; font-size:.85rem; margin-bottom:2px; }
+  .qa dd { margin:0; color:#d8cdbc; font-size:.93rem; }
+  .qa ul { margin:4px 0 0; padding-left:18px; }
+  .qa li { margin:3px 0; }
+  .tip { margin-top:12px; display:flex; gap:10px; background:linear-gradient(90deg, rgba(179,38,42,.18), rgba(179,38,42,.03)); border:1px solid rgba(224,80,76,.45); border-radius:12px; padding:10px 14px; font-size:.93rem; color:#f1e6d6; }
+  .tip::before { content:"TIP"; flex:0 0 auto; align-self:flex-start; background:var(--red); color:#fff; font-weight:900; font-size:.7rem; letter-spacing:.08em; padding:2px 7px; border-radius:6px; margin-top:3px; }
+  .where { display:inline-block; font-size:.78rem; color:var(--muted); background:#120e0b; border:1px solid var(--line); border-radius:8px; padding:1px 8px; margin-bottom:8px; }
+  @media (max-width:820px) {
+    .g, .g.rev, .g:has(.shots.two), .g.rev:has(.shots.two) { grid-template-columns:1fr; gap:18px; padding:24px 0; }
+    .g.rev .shots { order:0; }
+    .shots { max-width:300px; margin:0 auto; width:100%; }
+    .shots.two { max-width:420px; }
+  }
+
+  table.tbl { width:100%; border-collapse:collapse; margin-top:10px; font-size:.88rem; background:var(--card); border:1px solid var(--line); }
+  .tbl th, .tbl td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  .tbl th { color:var(--gold); font-weight:500; background:#15110e; white-space:nowrap; }
+  .tbl td:first-child { color:#fff; white-space:nowrap; }
+  .tbl tr:last-child td { border-bottom:0; }
+  .scroll-x { overflow-x:auto; }
+
+  .faq { display:grid; gap:10px; margin-top:16px; }
+  .faq details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; }
+  .faq summary { cursor:pointer; font-weight:700; color:var(--gold2); }
+  .faq details p, .faq details ul { color:#d8cdbc; margin:8px 0 0; font-size:.94rem; }
+  .faq details ul { padding-left:20px; }
+
+  .cta-end { text-align:center; padding:48px 0 24px; }
+  .cta-end a { display:inline-flex; padding:13px 26px; border-radius:12px; font-weight:700; text-decoration:none; background:linear-gradient(180deg,#c9302f,#8e1b1d); color:#fff; border:1px solid var(--red2); box-shadow:0 6px 24px rgba(179,38,42,.35); }
+  .cta-end p { color:var(--muted); font-size:.88rem; }
+  footer { border-top:1px solid var(--line); padding:28px 0 44px; color:var(--muted); font-size:.85rem; text-align:center; }
+  footer a { color:var(--muted); }
+  .totop { position:fixed; right:14px; bottom:16px; z-index:8; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:rgba(27,22,18,.92); border:1px solid var(--gold); color:var(--gold2); text-decoration:none; font-size:1.1rem; box-shadow:0 6px 20px rgba(0,0,0,.6); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">이세계용병단 : 피의 서곡</a>
+    <nav>
+      <a href="../#story">스토리</a>
+      <a href="../#features">특징</a>
+      <a href="../#content">콘텐츠</a>
+      <a href="../#gallery">스크린샷</a>
+      <a class="on" href="./">게임 공략</a>
+      <a href="../#info">게임 정보</a>
+    </nav>
+    <a class="btn-dl" href="https://play.google.com/store/apps/details?id=com.su.IsekaiMercenary" target="_blank" rel="noopener">다운로드</a>
+  </div>
+</header>
+
+<div class="toc" id="toc">
+  <div class="wrap">
+    <a href="#overview">한눈에 보기</a>
+    <a href="#daily">하루 루틴</a>
+    <a href="#battle"><img src="img/icon/menu_battle.png" alt="">전투</a>
+    <a href="#growth"><img src="img/icon/menu_growth.png" alt="">성장</a>
+    <a href="#equip"><img src="img/icon/menu_equip.png" alt="">장비</a>
+    <a href="#research"><img src="img/icon/menu_research.png" alt="">연구</a>
+    <a href="#skill"><img src="img/icon/menu_skill.png" alt="">스킬</a>
+    <a href="#tavern"><img src="img/icon/menu_tavern.png" alt="">주점</a>
+    <a href="#adventure"><img src="img/icon/menu_adventure.png" alt="">모험</a>
+    <a href="#promotion"><img src="img/icon/promotion.png" alt="">승급·명예</a>
+    <a href="#emblem"><img src="img/icon/emblem.png" alt="">문양</a>
+    <a href="#extra">코스튬·축복</a>
+    <a href="#faq">막혔을 때</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="head">
+    <div class="eyebrow">BEGINNER'S GUIDE</div>
+    <h1>용병단장 성장 공략</h1>
+    <p>무엇부터 키워야 할지 모르겠다면 여기서 시작하세요. 전투력이 오르는 원리부터 화면 아래 메뉴 하나하나의 쓰임새까지, 실제 게임 화면과 함께 차근차근 알려 드립니다.</p>
+  </div>
+
+  <!-- ===== 한눈에 보기 ===== -->
+  <div class="info-board" id="overview">
+    <p class="ib-title">최고 전투력 용병단장이 되는 법</p>
+    <p class="ib-sub">이 그림 하나만 기억해도 절반은 끝!</p>
+
+    <div class="formula">
+      <div class="pillar atk">
+        <img src="img/icon/atk.png" alt="">
+        <h3>때리는 힘</h3>
+        <p>공격력 · 공격 속도<br>치명타 · 초치명타<br>스킬 피해 · 보스 피해</p>
+      </div>
+      <div class="op">×</div>
+      <div class="pillar hp">
+        <img src="img/icon/hp.png" alt="">
+        <h3>버티는 힘</h3>
+        <p>최대 체력</p>
+      </div>
+      <div class="op eq">=</div>
+      <div class="pillar cp">
+        <img src="img/icon/promotion.png" alt="">
+        <h3>전투력</h3>
+        <p>두 힘을 곱해서 계산<br>(정확히는 곱한 값의 제곱근)</p>
+      </div>
+    </div>
+    <p class="ib-note">두 힘을 <b>곱하는</b> 방식이라 한쪽만 키우면 금방 막힙니다. <b>공격과 체력을 번갈아</b> 올리는 것이 전투력을 가장 빨리 올리는 방법이에요.</p>
+
+    <div class="ib-h"><span class="n">1</span>전투력을 올려 주는 곳</div>
+    <div class="srcs">
+      <a class="src" href="#growth"><img src="img/icon/menu_growth.png" alt=""><b>성장</b><small>골드로 능력치 레벨업</small><span class="tags"><span class="t a">공격</span><span class="t h">체력</span></span></a>
+      <a class="src" href="#equip"><img src="img/icon/menu_equip.png" alt=""><b>장비</b><small>7부위 장착·강화·옵션</small><span class="tags"><span class="t a">공격</span><span class="t h">체력</span></span></a>
+      <a class="src" href="#skill"><img src="img/icon/menu_skill.png" alt=""><b>스킬</b><small>장착 + 보유 효과</small><span class="tags"><span class="t a">공격</span><span class="t h">체력</span></span></a>
+      <a class="src" href="#research"><img src="img/icon/menu_research.png" alt=""><b>연구·도감</b><small>영혼석으로 스킬 추출</small><span class="tags"><span class="t a">공격</span><span class="t h">체력</span></span></a>
+      <a class="src" href="#tavern"><img src="img/icon/menu_tavern.png" alt=""><b>용병</b><small>함께 싸우고 보유 효과</small><span class="tags"><span class="t a">공격</span><span class="t h">체력</span></span></a>
+      <a class="src" href="#growth"><img src="img/icon/critdmg.png" alt=""><b>특성 마스터리</b><small>레벨업 포인트로 강화</small><span class="tags"><span class="t a">공격</span><span class="t h">체력</span></span></a>
+      <a class="src" href="#emblem"><img src="img/icon/emblem.png" alt=""><b>능력 문양</b><small>에테르로 강화·장착</small><span class="tags"><span class="t a">공격</span><span class="t h">체력</span></span></a>
+      <a class="src" href="#extra"><img src="img/icon/blessing.png" alt=""><b>코스튬·축복</b><small>장착 효과·30분 버프</small><span class="tags"><span class="t a">공격</span><span class="t h">체력</span></span></a>
+      <a class="src big" href="#promotion"><img src="img/icon/honor.png" alt=""><b>승급 시련 × 명예</b><small>최종 공격력·체력에 <b style="color:#dccbff">배율을 곱하는</b> 가장 큰 성장. 중반 이후 전투력이 뛰는 핵심</small><span class="tags"><span class="t m">공격 ×배율</span><span class="t m">체력 ×배율</span></span></a>
+    </div>
+    <div class="legend"><span><span class="t a">공격</span> 때리는 힘</span><span><span class="t h">체력</span> 버티는 힘</span><span><span class="t m">×배율</span> 최종 값에 곱함</span></div>
+
+    <div class="ib-h"><span class="n">2</span>강해지는 순환</div>
+    <div class="loop">
+      <div class="lp"><div class="ic"><img src="img/icon/menu_battle.png" alt=""></div><b>스테이지 사냥</b><small>자동 전투·방치로<br>골드·장비·영혼석</small></div>
+      <div class="lp"><div class="ic"><img src="img/icon/menu_growth.png" alt=""></div><b>성장시키기</b><small>성장·장비·스킬·용병에<br>재화 투자</small></div>
+      <div class="lp"><div class="ic"><img src="img/icon/menu_adventure.png" alt=""></div><b>모험 도전</b><small>던전·탑에서<br>부족한 재료 보충</small></div>
+      <div class="lp"><div class="ic"><img src="img/icon/promotion.png" alt=""></div><b>승급·명예</b><small>배율로 한 단계<br>크게 도약</small></div>
+    </div>
+    <p class="loop-back">↻ 더 강해진 용병단으로 더 깊은 스테이지에 도전!</p>
+
+    <div class="ib-h"><span class="n">3</span>시기별로 집중할 것</div>
+    <div class="road">
+      <div class="rd"><div class="when">초반 · 처음 며칠</div><h4>가이드 퀘스트만 따라가기</h4>
+        <ol><li>화면 왼쪽 <b>가이드 퀘스트</b>의 바로가기를 누르면 할 일을 알려 줌</li><li>골드는 <b>성장(공격력·체력)</b>에 먼저</li><li>더 좋은 장비가 나오면 바로 장착</li><li>보스 도전으로 챕터 넘기기</li></ol></div>
+      <div class="rd"><div class="when">중반 · 메뉴가 다 열린 뒤</div><h4>매일 던전과 스킬</h4>
+        <ol><li>던전 무료 입장은 <b>매일 모두</b> 쓰기</li><li>영혼석으로 스킬을 추출하고 8칸 채우기</li><li>주점에서 좋은 용병 3명 출전</li><li><b>승급 시련</b> 1단계 통과 목표</li></ol></div>
+      <div class="rd"><div class="when">후반 · 승급 이후</div><h4>배율 키우기</h4>
+        <ol><li>명예 소환 광산 → 명예 소환·강화</li><li>승급 시련 다음 단계 도전</li><li>능력 문양·장비 옵션 소켓으로 세팅 완성</li><li>무한의 탑·월드 보스·랭킹 경쟁</li></ol></div>
+    </div>
+  </div>
+
+  <!-- ===== 하루 루틴 ===== -->
+  <section id="daily" style="padding-top:48px">
+    <div class="sec-head">
+      <div class="eyebrow">DAILY</div>
+      <h2>매일 이것만 챙기세요</h2>
+      <p>매일 <b>오전 9시(한국 시간)</b>에 무료 횟수와 일일 미션이 새로 채워집니다.</p>
+    </div>
+    <div class="daily">
+      <div class="chk"><p><b>방치 보상 받기</b> · 접속하면 꺼 둔 동안 번 골드·경험치가 쌓여 있어요. 광고를 보면 두 배.</p></div>
+      <div class="chk"><p><b>출석 체크</b> · 매일 출석판, 처음 시작했다면 7일 신규 출석까지.</p></div>
+      <div class="chk"><p><b>던전 무료 입장</b> · 모험 → 던전 모험의 던전마다 매일 무료 입장이 있어요. 깬 단계는 <b>소탕</b>으로 바로 보상.</p></div>
+      <div class="chk"><p><b>무한의 탑·영혼의 회랑</b> · 코스튬 조각과 원하는 몬스터 영혼석.</p></div>
+      <div class="chk"><p><b>월드 보스 도전</b> · 하루 도전 횟수를 모두 써서 시즌 순위 올리기.</p></div>
+      <div class="chk"><p><b>일일 미션 보상</b> · 미션을 끝내면 보상과 시즌 패스 경험치를 함께.</p></div>
+      <div class="chk"><p><b>축복 켜기</b> · 광고 한 번에 30분 동안 공격력·공격 속도·체력 증가.</p></div>
+      <div class="chk"><p><b>우편함 확인</b> · 이벤트·시즌 보상은 우편으로 와요.</p></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 전투 ===== -->
+  <section id="battle">
+    <div class="sec-head"><div class="eyebrow">BATTLE</div><h2>전투와 스테이지</h2><p>모든 성장의 출발점입니다. 화면 아래 메뉴 가운데 <b>전투</b>가 기본 화면이에요.</p></div>
+
+    <div class="g">
+      <div class="shots"><figure><img src="img/ko/battle.jpg" alt="자동 전투 화면" loading="lazy" width="540" height="1080"><figcaption>자동 전투 · 웨이브 진행</figcaption></figure></div>
+      <div>
+        <span class="tag"><img src="img/icon/menu_battle.png" alt="">STAGE</span>
+        <h3>손대지 않아도 싸우는 자동 전투</h3>
+        <p>기사와 용병이 몰려오는 몬스터를 알아서 처치합니다. 챕터마다 웨이브를 다 넘기면 <b>보스</b>가 나오고, 보스를 쓰러뜨리면 다음 챕터로 넘어가요.</p>
+        <dl class="qa">
+          <div><dt>무엇을 얻나요?</dt><dd>골드, 경험치, <b>장비</b>, 몬스터 <b>영혼석</b>. 사냥 자체가 모든 재료의 기본 공급처예요.</dd></div>
+          <div><dt>보스를 못 이기면?</dt><dd>위쪽 <b>[보스 On/Off]</b>를 끄면 이번 챕터를 계속 돌며 재료를 모읍니다. 강해진 뒤 다시 켜서 도전하세요.</dd></div>
+          <div><dt>화면 왼쪽 가이드 퀘스트</dt><dd>다음에 할 일을 알려 주는 안내판이에요. <b>바로가기</b>를 누르면 해당 창과 눌러야 할 버튼까지 표시해 주고, 퀘스트를 깰 때마다 새 메뉴가 하나씩 열립니다.</dd></div>
+        </dl>
+        <p class="tip"><span>처음에는 다른 건 몰라도 됩니다. 가이드 퀘스트만 따라가도 모든 메뉴가 자연스럽게 열려요.</span></p>
+      </div>
+    </div>
+
+    <div class="g rev">
+      <div class="shots two">
+        <figure><img src="../img/ko/offline.jpg" alt="방치 보상" loading="lazy" width="720" height="1280"><figcaption>방치 보상</figcaption></figure>
+        <figure><img src="img/ko/mission.jpg" alt="미션" loading="lazy" width="540" height="1080"><figcaption>일일 미션</figcaption></figure>
+      </div>
+      <div>
+        <span class="tag">IDLE · MISSION</span>
+        <h3>꺼 둬도 쌓이는 방치 보상, 매일 미션</h3>
+        <p>게임을 꺼 둔 시간에도 용병단은 싸웁니다. 다시 접속하면 그동안 번 골드와 경험치를 받을 수 있고, 광고를 보면 두 배로 받아요. 오래 비워 둬도 쌓이는 시간에는 상한이 있으니 하루 몇 번 들러 받아 주세요.</p>
+        <p>미션 창에는 <b>일일·반복·주간·업적</b> 미션이 있습니다. [바로가기]로 해당 화면에 바로 가고, 다 끝내면 [모두 받기]로 한 번에 받으세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 성장 ===== -->
+  <section id="growth">
+    <div class="sec-head"><div class="eyebrow">GROWTH</div><h2>성장 · 특성 마스터리</h2><p>가장 먼저 열리고, 끝까지 꾸준히 올리는 기본 능력치예요.</p></div>
+
+    <div class="g">
+      <div class="shots two">
+        <figure><img src="img/ko/growth.jpg" alt="성장 관리" loading="lazy" width="540" height="1080"><figcaption>성장 관리 (골드)</figcaption></figure>
+        <figure><img src="img/ko/trait.jpg" alt="특성 마스터리" loading="lazy" width="540" height="1080"><figcaption>특성 마스터리 (포인트)</figcaption></figure>
+      </div>
+      <div>
+        <span class="tag"><img src="img/icon/menu_growth.png" alt="">성장 메뉴</span>
+        <h3>골드로 올리는 능력치 <span class="tags"><span class="t a">공격</span><span class="t h">체력</span></span></h3>
+        <p><b>성장 관리</b> 탭에서 골드를 써서 공격력, 체력, 치명타 확률, 치명타 대미지, 골드 획득률, 체력 회복력을 레벨업합니다. 치명타 확률을 끝까지 올리면 <b>초치명타</b> 능력치가 새로 열려요. 아래 [X1·X10·X100]으로 한 번에 여러 레벨을 올릴 수 있습니다.</p>
+        <p><b>특성 마스터리</b> 탭은 캐릭터 레벨이 오를 때마다 받는 포인트로 공격력·체력·치명타 대미지·초치명타 대미지를 % 단위로 키우는 곳이에요.</p>
+        <dl class="qa">
+          <div><dt>어떻게 투자하나요?</dt><dd><ul><li>초반에는 <b>공격력과 체력</b>을 번갈아 올리세요.</li><li>스테이지가 막히면 남은 골드를 <b>치명타 확률 → 치명타 대미지</b>로.</li><li>골드 획득률은 골드가 많이 필요해지는 중반에 효자.</li></ul></dd></div>
+        </dl>
+        <p class="tip"><span>특성 포인트는 레벨업마다 생기니 쌓아 두지 말고 바로 쓰세요. 공격력·체력 특성은 곱으로 커져서 효과가 큽니다.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 장비 ===== -->
+  <section id="equip">
+    <div class="sec-head"><div class="eyebrow">EQUIPMENT</div><h2>장비</h2><p>사냥에서 주운 장비를 끼고, 강화하고, 옵션을 다듬어 완성합니다.</p></div>
+
+    <div class="g">
+      <div class="shots"><figure><img src="img/ko/equipment.jpg" alt="장비 관리" loading="lazy" width="540" height="1080"><figcaption>장비 관리</figcaption></figure></div>
+      <div>
+        <span class="tag"><img src="img/icon/menu_equip.png" alt="">장비 메뉴</span>
+        <h3>7부위 장비, 높은 등급부터 <span class="tags"><span class="t a">공격</span><span class="t h">체력</span></span></h3>
+        <p>장비는 <b>일반 → 고급 → 희귀 → 영웅 → 전설 → 신화 → 초월 → 고대</b> 8등급이고, 등급마다 I~IV 단계로 나뉩니다. 숫자(로마 숫자)가 클수록, 색이 높을수록 강해요.</p>
+        <div class="scroll-x"><table class="tbl">
+          <tr><th>부위</th><th>기본 능력치</th></tr>
+          <tr><td>무기 · 목걸이</td><td>공격력</td></tr>
+          <tr><td>투구 · 신발 · 반지</td><td>체력</td></tr>
+          <tr><td>장갑</td><td>공격 속도</td></tr>
+          <tr><td>갑옷</td><td>스킬 피해</td></tr>
+        </table></div>
+        <dl class="qa">
+          <div><dt>편하게 하려면</dt><dd><b>[자동 장착]</b>을 켜 두면 더 좋은 장비를 주울 때 알아서 바꿔 낍니다. 남는 장비는 <b>[일괄 분해]</b>에서 조건(등급 등)을 골라 한 번에 정리하고 재료로 바꾸세요.</dd></div>
+          <div><dt>가방이 꽉 찼어요</dt><dd>가방이 가득 차면 장비를 더 주울 수 없어요. 자주 분해하거나 [인벤토리 확장]으로 칸을 늘리세요.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="g rev">
+      <div class="shots two">
+        <figure><img src="img/ko/equip_info.jpg" alt="장비 정보·강화" loading="lazy" width="540" height="1080"><figcaption>장비 정보 · 강화 · 마법부여</figcaption></figure>
+        <figure><img src="../img/ko/slot_option.jpg" alt="옵션 소켓" loading="lazy" width="720" height="1280"><figcaption>옵션 소켓 (후반)</figcaption></figure>
+      </div>
+      <div>
+        <span class="tag">ENHANCE · ENCHANT · SOCKET</span>
+        <h3>강화와 옵션 다듬기</h3>
+        <dl class="qa">
+          <div><dt>강화</dt><dd>부위별 <b>강화석</b>(무기·방어구·장신구)과 <b>연마석</b>으로 장비 레벨을 올립니다. 강화석은 모험의 <b>무기·방어구·장신구의 전당</b>, 연마석은 <b>연마의 채석장</b>에서 모아요.</dd></div>
+          <div><dt>마법부여</dt><dd><b>마법가루</b>로 장비에 공격력 증가, 치명타 대미지 같은 추가 옵션을 붙이고 바꿀 수 있어요. 마음에 드는 옵션은 자물쇠로 보호하세요. 마법가루는 <b>마력의 제단</b>에서.</dd></div>
+          <div><dt>옵션 소켓 (후반 콘텐츠)</dt><dd>캐릭터 레벨이 높아지면 열리는 장비 <b>슬롯</b> 옵션이에요. 연마석으로 소켓을 열고 마법가루로 옵션을 만듭니다. 장비가 아니라 칸에 붙어 있어서 장비를 바꿔 껴도 그대로 남아요.</dd></div>
+        </dl>
+        <p class="tip"><span>강화는 지금 끼고 있는 장비에, 특히 <b>공격력·체력이 붙는 부위</b>에 먼저. 더 좋은 장비로 바꿀 계획이라면 과한 강화는 잠시 미뤄도 괜찮아요.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 연구 ===== -->
+  <section id="research">
+    <div class="sec-head"><div class="eyebrow">RESEARCH</div><h2>연구 · 도감</h2><p>몬스터를 잡아 얻은 <b>영혼석</b>으로 스킬을 얻는 곳이에요.</p></div>
+
+    <div class="g">
+      <div class="shots two">
+        <figure><img src="img/ko/research.jpg" alt="연구 관리" loading="lazy" width="540" height="1080"><figcaption>연구 관리 · 스킬 추출</figcaption></figure>
+        <figure><img src="img/ko/book.jpg" alt="도감" loading="lazy" width="540" height="1080"><figcaption>도감 · 몬스터 연구</figcaption></figure>
+      </div>
+      <div>
+        <span class="tag"><img src="img/icon/menu_research.png" alt="">연구 메뉴</span>
+        <h3>영혼석 → 스킬 추출</h3>
+        <ol style="color:#d8cdbc;padding-left:20px;margin:0 0 10px">
+          <li>스테이지에서 몬스터를 처치하면 일정 확률로 <b>영혼석 정화</b>에 성공해 그 몬스터의 영혼석을 얻어요.</li>
+          <li>연구 관리에서 몬스터를 고르고 <b>[추출 하기]</b>를 누르면 영혼석과 <b>추출액</b>을 써서 그 몬스터가 가진 <b>스킬</b>을 얻습니다. 등급이 높은 몬스터일수록 성공 확률이 낮아요.</li>
+          <li>같은 영혼석이 많이 남으면 <b>[연성 하기]</b>로 더 높은 등급의 영혼석으로 바꿀 수 있어요.</li>
+        </ol>
+        <dl class="qa">
+          <div><dt>도감과 몬스터 연구 <span class="t a">공격</span> <span class="t h">체력</span></dt><dd>같은 종족 몬스터를 오래 사냥하면 <b>연구 등급</b>이 올라가고, 도감에서 단계를 <b>[적용]</b>하면 공격력 등 능력치가 영구로 붙어요. 사냥만 해도 쌓이니 가끔 들러 적용 버튼을 눌러 주세요.</dd></div>
+          <div><dt>원하는 영혼석만 모으려면</dt><dd>모험의 <b>영혼의 회랑</b>에서 이미 발견한 몬스터를 골라 그 영혼석만 집중해서 모을 수 있어요. 추출액은 <b>심연의 실험실</b>에서.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 스킬 ===== -->
+  <section id="skill">
+    <div class="sec-head"><div class="eyebrow">SKILL</div><h2>스킬</h2><p>추출한 스킬을 장착하고 강화합니다.</p></div>
+    <div class="g rev">
+      <div class="shots"><figure><img src="img/ko/skill.jpg" alt="스킬 관리" loading="lazy" width="540" height="1080"><figcaption>스킬 관리 · 프리셋 P1~P3</figcaption></figure></div>
+      <div>
+        <span class="tag"><img src="img/icon/menu_skill.png" alt="">스킬 메뉴</span>
+        <h3>8칸 장착 + 보유 효과 <span class="tags"><span class="t a">공격</span><span class="t h">체력</span></span></h3>
+        <p>스킬 슬롯 8칸에 스킬을 넣으면 전투 중 <b>자동으로 사용</b>합니다. 장착하지 않은 스킬도 <b>보유 효과</b>로 공격력·체력·스킬 피해 같은 능력치를 올려 주니, 스킬은 많이 모을수록 이득이에요.</p>
+        <dl class="qa">
+          <div><dt>강화</dt><dd>같은 스킬을 다시 추출해 모은 재료와 <b>강화 결정</b>으로 스킬 레벨을 올리면 피해량과 보유 효과가 함께 커집니다. 강화 결정은 <b>심연의 실험실</b>과 미션에서 모아요.</dd></div>
+          <div><dt>프리셋 P1·P2·P3</dt><dd>상황별 8칸 구성을 3개까지 저장해 바꿔 낄 수 있어요. 바꾼 직후에는 잠시 스킬을 쓸 수 없으니 전투 중 잦은 교체는 피하세요.</dd></div>
+        </dl>
+        <p class="tip"><span>빈 칸을 남기지 마세요. 약한 스킬이라도 넣어 두는 게 무조건 이득이고, 좋은 스킬을 얻으면 그때 바꾸면 됩니다.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 주점 ===== -->
+  <section id="tavern">
+    <div class="sec-head"><div class="eyebrow">MERCENARY</div><h2>주점 · 용병</h2><p>기사 옆에서 함께 싸울 동료를 고용합니다.</p></div>
+    <div class="g">
+      <div class="shots two">
+        <figure><img src="../img/ko/tavern.jpg" alt="주점" loading="lazy" width="720" height="1280"><figcaption>주점 · 고용 후보</figcaption></figure>
+        <figure><img src="../img/ko/merc_info.jpg" alt="용병 정보" loading="lazy" width="720" height="1280"><figcaption>용병 정보 · 스테로이드 · 한계 돌파</figcaption></figure>
+      </div>
+      <div>
+        <span class="tag"><img src="img/icon/menu_tavern.png" alt="">주점 메뉴</span>
+        <h3>소환 → 고용 → 출전 <span class="tags"><span class="t a">공격</span><span class="t h">체력</span></span></h3>
+        <ol style="color:#d8cdbc;padding-left:20px;margin:0 0 10px">
+          <li><b>[용병 소환]</b>(골드)으로 고용 후보를 받아요.</li>
+          <li>마음에 드는 후보를 <b>용병 토큰</b>으로 고용합니다. 토큰은 모험의 <b>용병의 시험장</b>에서.</li>
+          <li>출전 칸에 넣으면 최대 <b>3명</b>이 함께 싸워요. 갖고 있는 용병의 <b>보유 효과</b>도 능력치에 더해집니다.</li>
+        </ol>
+        <dl class="qa">
+          <div><dt>사용 시간과 스테로이드</dt><dd>용병마다 남은 사용 시간이 있어요. <b>스테로이드</b>를 투여하면 시간을 늘릴 수 있고, 시간이 다한 용병은 <b>해고&amp;파견</b>을 보냈다가 다시 고용하면 파견 보상을 받아요.</dd></div>
+          <div><dt>한계 돌파와 숙련도</dt><dd>루비로 <b>한계 돌파</b>하면 공격력·공격 속도·이동 속도가 오르고, 함께 싸운 시간만큼 <b>숙련도</b>가 쌓입니다. 둘 다 해고 후에도 사라지지 않아요.</dd></div>
+        </dl>
+        <p class="tip"><span>별 등급이 높고 공격 속도가 빠른 용병을 우선 출전시키세요. 출전 조합에 따라 <b>시너지</b> 보너스도 붙습니다.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 모험 ===== -->
+  <section id="adventure">
+    <div class="sec-head"><div class="eyebrow">ADVENTURE</div><h2>모험 · 던전 · 탑</h2><p>성장 재료가 모자랄 때 찾아가는 곳. <b>입장권과 횟수는 클리어했을 때만 줄어드니</b> 져도 손해가 없어요.</p></div>
+    <div class="g rev">
+      <div class="shots"><figure><img src="img/ko/adventure.jpg" alt="모험 던전" loading="lazy" width="540" height="1080"><figcaption>던전 모험 · 소탕</figcaption></figure></div>
+      <div>
+        <span class="tag"><img src="img/icon/menu_adventure.png" alt="">모험 메뉴</span>
+        <h3>필요한 재료에 맞는 던전 고르기</h3>
+        <div class="scroll-x"><table class="tbl">
+          <tr><th>던전</th><th>얻는 재료</th><th>어디에 쓰나</th></tr>
+          <tr><td>황금의 금고</td><td>골드</td><td>성장, 용병 소환</td></tr>
+          <tr><td>마력의 제단</td><td>마법가루</td><td>장비 마법부여·옵션 소켓</td></tr>
+          <tr><td>연마의 채석장</td><td>연마석</td><td>장비 강화·소켓 열기</td></tr>
+          <tr><td>심연의 실험실</td><td>강화 결정·추출액</td><td>스킬 강화·스킬 추출</td></tr>
+          <tr><td>용병의 시험장</td><td>용병 토큰</td><td>용병 고용</td></tr>
+          <tr><td>무기·방어구·장신구의 전당</td><td>부위별 강화석</td><td>장비 강화</td></tr>
+          <tr><td>에테르의 전당</td><td>에테르</td><td>능력 문양 강화</td></tr>
+        </table></div>
+        <dl class="qa">
+          <div><dt>소탕</dt><dd>한 번 깬 단계는 싸우지 않고 <b>소탕권</b>으로 바로 보상을 받을 수 있어요. 여러 장을 한 번에 쓸 수도 있습니다.</dd></div>
+          <div><dt>단계 고르기</dt><dd>내 전투력이 권장보다 높은 가장 높은 단계에 도전하세요. 높은 단계일수록 보상이 커요.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="g">
+      <div class="shots two">
+        <figure><img src="../img/ko/tower.jpg" alt="무한의 탑" loading="lazy" width="720" height="1280"><figcaption>무한의 탑</figcaption></figure>
+        <figure><img src="../img/ko/soul.jpg" alt="영혼의 회랑" loading="lazy" width="720" height="1280"><figcaption>영혼의 회랑</figcaption></figure>
+      </div>
+      <div>
+        <span class="tag">TOWER · SOUL CORRIDOR · WORLD BOSS</span>
+        <h3>무한의 탑, 영혼의 회랑, 월드 보스</h3>
+        <dl class="qa">
+          <div><dt>무한의 탑</dt><dd>층마다 보스가 기다려요. 깨면 바로 다음 층에 이어서 도전할 수 있고, <b>코스튬 조각</b>과 소탕권 등을 줍니다. 막히면 전투력을 올린 뒤 다시!</dd></div>
+          <div><dt>영혼의 회랑</dt><dd>발견한 몬스터 하나를 골라 그 <b>영혼석</b>만 집중해서 모아요. 원하는 스킬을 추출·강화할 때 유용합니다.</dd></div>
+          <div><dt>월드 보스</dt><dd>죽지 않는 거대 보스에게 제한 시간 동안 최대한 많은 피해를 넣는 콘텐츠예요. 시즌 동안 누적 피해로 전 세계 순위를 겨루고, 시즌이 끝나면 순위 보상이 우편으로 와요. 하루 횟수를 꼭 다 쓰세요.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 승급·명예 ===== -->
+  <section id="promotion">
+    <div class="sec-head"><div class="eyebrow">PROMOTION · HONOR</div><h2>승급 시련 · 명예</h2><p>전투력을 <b>몇 배로</b> 뛰게 하는 가장 큰 성장. 중반 이후의 핵심 목표입니다.</p></div>
+    <div class="g">
+      <div class="shots two">
+        <figure><img src="img/ko/promotion.jpg" alt="승급 시련" loading="lazy" width="540" height="1080"><figcaption>승급 시련 단계</figcaption></figure>
+        <figure><img src="img/ko/promotion_battle.jpg" alt="승급 시련 전투" loading="lazy" width="540" height="1080"><figcaption>시련 보스전</figcaption></figure>
+      </div>
+      <div>
+        <span class="tag"><img src="img/icon/promotion.png" alt="">승급 시련</span>
+        <h3>시련 보스를 쓰러뜨리고 칭호 얻기 <span class="tags"><span class="t m">×배율</span></span></h3>
+        <p>스테이지를 충분히 진행하면 화면 오른쪽 <b>승급</b> 버튼이 열려요. 제한 시간 안에 시련 보스를 쓰러뜨리면 한 단계 위 칭호를 얻고, 그 단계의 <b>승급 공격력·승급 체력 배율</b>이 최종 능력치에 곱해집니다. 단계가 오를수록 배율이 크게 뛰어요.</p>
+        <dl class="qa">
+          <div><dt>못 깨겠어요</dt><dd>창에 표시된 <b>권장 레벨</b>을 참고하세요. 시련 보스는 강하게 때리니 체력이 부족하면 금방 쓰러져요. 공격만이 아니라 <b>체력</b>도 함께 올린 뒤 도전하세요. 실패해도 잃는 것은 없습니다.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="g rev">
+      <div class="shots two">
+        <figure><img src="img/ko/honor.jpg" alt="명예" loading="lazy" width="540" height="1080"><figcaption>명예 · 장착과 보유 효과</figcaption></figure>
+        <figure><img src="img/ko/honor_mine.jpg" alt="명예 소환 광산" loading="lazy" width="540" height="1080"><figcaption>명예 소환 광산</figcaption></figure>
+      </div>
+      <div>
+        <span class="tag"><img src="img/icon/honor.png" alt="">명예</span>
+        <h3>승급 배율을 더 키우는 명예 <span class="tags"><span class="t m">×배율</span></span></h3>
+        <p>승급 시련 1단계를 통과한 뒤 스테이지를 더 진행하면 <b>명예</b>가 열려요. 명예는 <b>승급 공격력·승급 체력</b>을 % 로 올려 주기 때문에, 승급 배율이 클수록 효과도 같이 커집니다.</p>
+        <dl class="qa">
+          <div><dt>얻는 방법</dt><dd><b>명예 소환 광산</b>에서 곡괭이로 블록을 부숴 <b>명예 주화</b>를 모으고, 주화로 명예를 소환해요. 곡괭이는 시간이 지나면 다시 충전됩니다. 폭탄·드릴 같은 도구로 넓게 뚫을 수도 있어요.</dd></div>
+          <div><dt>키우는 방법</dt><dd>하나를 <b>장착</b>하면 장착 효과, 가진 것 전부는 <b>보유 효과</b>가 붙어요. 같은 명예가 모이면 <b>[일괄 합성]</b>으로 윗 단계로 올리고, 강화로 효과를 키우세요. 광산 <b>연구소</b>에서 곡괭이 충전 시간을 줄일 수 있어요.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 문양 ===== -->
+  <section id="emblem">
+    <div class="sec-head"><div class="eyebrow">EMBLEM</div><h2>능력 문양</h2><p>장비 칸마다 하나씩 끼우는 또 하나의 성장 요소예요.</p></div>
+    <div class="g">
+      <div class="shots"><figure><img src="img/ko/emblem.jpg" alt="문양 관리" loading="lazy" width="540" height="1080"><figcaption>문양 관리 · 프리셋 1~3</figcaption></figure></div>
+      <div>
+        <span class="tag"><img src="img/icon/emblem.png" alt="">장비 → [문양 관리]</span>
+        <h3>공격·체력·치명타·스킬·초치명타 <span class="tags"><span class="t a">공격</span><span class="t h">체력</span></span></h3>
+        <p>문양은 <b>공격, 체력, 치명타, 스킬, 초치명타</b> 다섯 종류예요. 루비로 <b>[소환]</b>하고, <b>에테르</b>로 강화하며, 같은 문양 여러 개는 <b>[일괄 합성]</b>으로 윗 단계로 올립니다.</p>
+        <dl class="qa">
+          <div><dt>장착과 보유</dt><dd>장비 7칸에 문양을 하나씩 끼우면 장착 효과, 갖고 있는 문양 전부는 보유 효과가 붙어요. 높은 단계 문양에는 보스 피해 반사, 피해 감소 같은 <b>특수 효과</b>도 있습니다.</dd></div>
+          <div><dt>프리셋</dt><dd>문양 구성도 1~3번 프리셋으로 저장해 바꿔 낄 수 있어요.</dd></div>
+        </dl>
+        <p class="tip"><span>에테르는 모험의 <b>에테르의 전당</b>에서 매일 모으세요. 공격과 체력 문양부터 고르게 올리는 것이 전투력에 가장 좋아요.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== 코스튬·축복·기타 ===== -->
+  <section id="extra">
+    <div class="sec-head"><div class="eyebrow">COSTUME · BLESSING</div><h2>코스튬 · 축복 · 내 능력치</h2><p>놓치기 쉬운 작은 성장들을 모았어요.</p></div>
+    <div class="g rev">
+      <div class="shots two">
+        <figure><img src="../img/ko/costume.jpg" alt="코스튬" loading="lazy" width="720" height="1280"><figcaption>상점 · 코스튬</figcaption></figure>
+        <figure><img src="img/ko/bless.jpg" alt="축복" loading="lazy" width="540" height="1080"><figcaption>축복</figcaption></figure>
+      </div>
+      <div>
+        <span class="tag"><img src="img/icon/blessing.png" alt="">COSTUME · BLESSING</span>
+        <h3>모습도 바꾸고 능력치도 올리고</h3>
+        <dl class="qa">
+          <div><dt>코스튬</dt><dd>상점의 코스튬 탭에서 <b>코스튬 조각</b>(무한의 탑) 등으로 구매하고, 캐릭터 정보에서 장착·강화해요. 코스튬마다 치명타 피해, 체력, 공격력, 스킬 피해, 보스 공격 회피 같은 <b>장착 효과</b>가 있고 강화할수록 커집니다. 레벨이나 승급 단계로 구매가 열려요.</dd></div>
+          <div><dt>축복</dt><dd>화면의 <b>축복</b> 버튼에서 광고를 보면 <b>30분 동안</b> 공격력·공격 속도·체력이 크게 올라요. 앱을 꺼도 남은 시간은 유지됩니다. 보스나 시련에 도전하기 전에 켜 두세요.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="g">
+      <div class="shots"><figure><img src="img/ko/stat.jpg" alt="캐릭터 정보" loading="lazy" width="540" height="1080"><figcaption>캐릭터 정보 · 내 능력치</figcaption></figure></div>
+      <div>
+        <span class="tag">MY STATS</span>
+        <h3>내 전투력은 어디서 보나요?</h3>
+        <p>화면 왼쪽 위 레벨 옆 <b>투구 그림</b>을 누르면 캐릭터 정보가 열려요. 아래 <b>내 능력치</b>에서 칭호, 전투력, 공격력·체력, 승급 배율, 치명타·초치명타, 스킬 피해까지 한눈에 볼 수 있습니다. 대표 아이콘도 여기서 바꿀 수 있어요.</p>
+        <p class="tip"><span>무언가를 강화한 뒤 전투력이 얼마나 올랐는지 확인해 보세요. 가장 많이 오르는 곳에 먼저 투자하는 것이 효율적이에요.</span></p>
+      </div>
+    </div>
+
+    <div class="g rev">
+      <div class="shots two">
+        <figure><img src="img/ko/ranking.jpg" alt="랭킹" loading="lazy" width="540" height="1080"><figcaption>랭킹</figcaption></figure>
+        <figure><img src="../img/ko/seasonpass.jpg" alt="시즌 패스" loading="lazy" width="720" height="1280"><figcaption>시즌 패스</figcaption></figure>
+      </div>
+      <div>
+        <span class="tag">RANKING · PASS</span>
+        <h3>랭킹과 시즌 패스</h3>
+        <dl class="qa">
+          <div><dt>랭킹</dt><dd><b>스테이지, 던전 공략, 전투력, 월드 보스</b> 네 가지 순위로 다른 용병단장과 겨뤄요. 상위권은 대표 아이콘 옆에 특별한 엠블럼이 붙어요.</dd></div>
+          <div><dt>시즌 패스 · 레벨 패스</dt><dd>미션을 하면 시즌 경험치가 쌓이고 단계마다 보상을 받아요. 시즌 패스는 매달 새로 시작되니 그 달 안에 보상을 받아 두세요. 레벨 패스는 캐릭터 레벨에 따라 계속 이어집니다.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq">
+    <div class="sec-head"><div class="eyebrow">STUCK?</div><h2>막혔을 때 체크리스트</h2><p>스테이지·던전·시련이 안 깨진다면 아래를 하나씩 확인해 보세요.</p></div>
+    <div class="faq">
+      <details open><summary>보스를 못 이기겠어요</summary>
+        <ul>
+          <li>성장 관리에서 <b>공격력과 체력</b> 중 낮은 쪽을 올렸나요? 전투력은 둘을 곱해서 계산돼요.</li>
+          <li>특성 마스터리 포인트가 남아 있지 않나요?</li>
+          <li>스킬 8칸이 모두 차 있나요? 장비 [자동 장착]은 켜져 있나요?</li>
+          <li>축복을 켜고 도전해 보세요.</li>
+          <li>그래도 안 되면 [보스 Off]로 이번 챕터를 돌며 재료를 모았다가 다시 도전!</li>
+        </ul>
+      </details>
+      <details><summary>골드가 항상 부족해요</summary>
+        <ul>
+          <li>모험의 <b>황금의 금고</b>를 매일 무료로 돌리고, 깬 단계는 소탕하세요.</li>
+          <li>성장 관리의 <b>골드 획득률</b>을 올리면 사냥 골드가 늘어나요.</li>
+          <li>방치 보상은 광고로 두 배 받기.</li>
+        </ul>
+      </details>
+      <details><summary>어떤 재료를 어디서 얻는지 헷갈려요</summary>
+        <p>위의 <a href="#adventure">던전 표</a>를 보세요. 장비 강화 재료는 채석장과 전당, 마법부여는 제단, 스킬은 실험실, 용병은 시험장, 문양은 에테르의 전당이에요.</p>
+      </details>
+      <details><summary>메뉴가 잠겨 있어요</summary>
+        <p>대부분의 메뉴는 <b>가이드 퀘스트</b>를 진행하면 차례로 열려요. 승급 시련과 명예는 스테이지 진행도 함께 필요합니다. 잠긴 버튼을 누르면 여는 조건이 나와요.</p>
+      </details>
+      <details><summary>계정을 잃어버리지 않으려면?</summary>
+        <p>설정에서 <b>Google 계정 연동</b>을 해 두세요. 게스트 계정은 앱을 지우거나 기기를 바꾸면 되찾기 어려워요.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="cta-end">
+    <a href="https://play.google.com/store/apps/details?id=com.su.IsekaiMercenary" target="_blank" rel="noopener">Google Play 에서 다운로드</a>
+    <p>궁금한 점은 narugamestudio@gmail.com 으로 문의해 주세요. 모든 화면은 실제 게임 화면이며, 업데이트에 따라 일부 수치·화면이 달라질 수 있습니다.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <a href="../">게임 홈</a> · <a href="../../index.html">개인정보처리방침</a> · <a href="../../terms.html">이용약관</a><br>
+    © 2026 NARU Game Studio. All Rights Reserved.
+  </div>
+</footer>
+<a class="totop" href="#" aria-label="맨 위로">▲</a>
+
+<script>
+(function () {
+  const links = [...document.querySelectorAll('.toc a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const bar = document.querySelector('.toc .wrap');
+  let cur = null;
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const a = links.find(l => l.getAttribute('href') === '#' + e.target.id);
+      if (!a || a === cur) return;
+      if (cur) cur.classList.remove('on');
+      cur = a; a.classList.add('on');
+      bar.scrollTo({ left: a.getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft - 16, behavior: 'smooth' });
+    });
+  }, { rootMargin: '-120px 0px -70% 0px' });
+  secs.forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

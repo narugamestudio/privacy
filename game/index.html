@@ -50,6 +50,10 @@
   .lang::after { content:"▾"; position:absolute; right:12px; top:50%; transform:translateY(-50%); color:var(--gold); pointer-events:none; font-size:.8rem; }
   .lang select:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
   @media (max-width:760px) { .top nav { display:none; } }
+  .guide-pill { flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border-radius:999px; background:linear-gradient(180deg,#c9302f,#8e1b1d); border:1px solid #e0504c; color:#fff; font-weight:700; font-size:.85rem; text-decoration:none; white-space:nowrap; box-shadow:0 4px 14px rgba(179,38,42,.35); }
+  .guide-pill:hover { filter:brightness(1.12); }
+  .guide-pill[hidden], .btn[hidden] { display:none; }
+  @media (max-width:760px) { .guide-pill { margin-left:auto; padding:6px 11px; } }
 
   .hero { position:relative; min-height:min(92vh, 900px); display:flex; align-items:flex-end; background:#000; overflow:hidden; }
   .hero .bg { position:absolute; inset:0; background:url(img/hero.jpg) center 12%/cover no-repeat; }
@@ -151,6 +155,7 @@
       <a href="#gallery" data-i="nav_gallery">스크린샷</a>
       <a href="#info" data-i="nav_info">게임 정보</a>
     </nav>
+    <a class="guide-pill" href="guide/" data-guide>📖 게임 공략</a>
     <label class="lang"><span class="sr">Language</span>
       <select id="lang">
         <option value="ko">한국어</option>
@@ -171,6 +176,7 @@
     <p class="lead" data-i="lead"><b>딥다크한 이세계, 아재 기사의 처절하고 통쾌한 탈출기! 용병과 함께 폭풍 성장하세요!</b><br>낯선 세계에 떨어진 기사, 그리고 돈으로 묶인 용병들. 끝없이 밀려오는 어둠 속에서 나만의 용병단을 꾸려 살아남으세요. 화면을 끄고 있어도 용병단의 싸움은 계속됩니다.</p>
     <div class="cta">
       <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.su.IsekaiMercenary" target="_blank" rel="noopener" data-i="cta_dl">Google Play 에서 다운로드</a>
+      <a class="btn ghost" href="guide/" data-guide>📖 게임 공략</a>
       <a class="btn ghost" href="#features" data-i="cta1">게임 살펴보기</a>
       <a class="btn ghost" href="#gallery" data-i="cta2">스크린샷 보기</a>
     </div>
@@ -382,6 +388,7 @@ function apply(lang) {
   document.getElementById("l_terms").href = ko ? "../terms.html" : "../terms_en.html";
   document.getElementById("l_delete").href = ko ? "../delete.html" : "../delete_en.html";
   document.getElementById("lang").value = lang;
+  document.querySelectorAll("[data-guide]").forEach(el => { el.hidden = !ko; });
   const v = document.getElementById("intro");
   if (v) for (const t of v.textTracks) t.mode = (t.language === lang) ? "showing" : "disabled";
 }
