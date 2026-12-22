@@ -48,7 +48,9 @@
   .toc .wrap::-webkit-scrollbar { display:none; }
   .toc a { flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; color:var(--muted); text-decoration:none; font-size:.85rem; background:var(--card); }
   .toc a img { width:20px; height:20px; }
-  .toc a:hover, .toc a.on { color:var(--gold2); border-color:var(--gold); }
+  .toc a:hover { color:var(--gold2); border-color:var(--gold); }
+  .toc a.on { background:linear-gradient(180deg,#c9302f,#8e1b1d); color:#fff; border-color:var(--red2); font-weight:700; }
+  @media (min-width:1000px) { .toc .wrap { justify-content:center; gap:5px; } .toc a { padding:5px 10px; gap:4px; } }
 
   /* 머리말 */
   .head { padding:44px 0 8px; text-align:center; }
@@ -198,6 +200,16 @@
   .cta-end p { color:var(--muted); font-size:.88rem; }
   footer { border-top:1px solid var(--line); padding:28px 0 44px; color:var(--muted); font-size:.85rem; text-align:center; }
   footer a { color:var(--muted); }
+  .page { display:none; }
+  .page.show { display:block; animation:pgin .25s ease; }
+  @keyframes pgin { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  section.page { padding-top:36px; }
+  .pager { display:flex; justify-content:space-between; gap:10px; margin:28px 0 8px; }
+  .pager a { flex:1 1 0; display:flex; flex-direction:column; padding:12px 16px; border:1px solid var(--line); border-radius:14px; background:var(--card); text-decoration:none; color:var(--gold2); font-weight:700; }
+  .pager a small { color:var(--muted); font-weight:400; font-size:.78rem; }
+  .pager a.next { text-align:right; border-color:rgba(217,180,106,.5); }
+  .pager a:hover { border-color:var(--gold); }
+  .pager a.empty { visibility:hidden; }
   .totop { position:fixed; right:14px; bottom:16px; z-index:8; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:rgba(27,22,18,.92); border:1px solid var(--gold); color:var(--gold2); text-decoration:none; font-size:1.1rem; box-shadow:0 6px 20px rgba(0,0,0,.6); }
 </style>
 </head>
@@ -221,7 +233,6 @@
 <div class="toc" id="toc">
   <div class="wrap">
     <a href="#overview">한눈에 보기</a>
-    <a href="#daily">하루 루틴</a>
     <a href="#battle"><img src="img/icon/menu_battle.png" alt="">전투</a>
     <a href="#growth"><img src="img/icon/menu_growth.png" alt="">성장</a>
     <a href="#equip"><img src="img/icon/menu_equip.png" alt="">장비</a>
@@ -231,12 +242,13 @@
     <a href="#adventure"><img src="img/icon/menu_adventure.png" alt="">모험</a>
     <a href="#promotion"><img src="img/icon/promotion.png" alt="">승급·명예</a>
     <a href="#emblem"><img src="img/icon/emblem.png" alt="">문양</a>
-    <a href="#extra">코스튬·축복</a>
+    <a href="#extra">코스튬·기타</a>
     <a href="#faq">막혔을 때</a>
   </div>
 </div>
 
 <div class="wrap">
+  <div class="page" id="overview">
   <div class="head">
     <div class="eyebrow">BEGINNER'S GUIDE</div>
     <h1>용병단장 성장 공략</h1>
@@ -244,7 +256,7 @@
   </div>
 
   <!-- ===== 한눈에 보기 ===== -->
-  <div class="info-board" id="overview">
+  <div class="info-board">
     <p class="ib-title">최고 전투력 용병단장이 되는 법</p>
     <p class="ib-sub">이 그림 하나만 기억해도 절반은 끝!</p>
 
@@ -321,11 +333,11 @@
       <div class="chk"><p><b>우편함 확인</b> · 이벤트·시즌 보상은 우편으로 와요.</p></div>
     </div>
   </section>
+  </div>
 
-  <div class="divider"></div>
 
   <!-- ===== 전투 ===== -->
-  <section id="battle">
+  <section class="page" id="battle">
     <div class="sec-head"><div class="eyebrow">BATTLE</div><h2>전투와 스테이지</h2><p>모든 성장의 출발점입니다. 화면 아래 메뉴 가운데 <b>전투</b>가 기본 화면이에요.</p></div>
 
     <div class="g">
@@ -357,10 +369,9 @@
     </div>
   </section>
 
-  <div class="divider"></div>
 
   <!-- ===== 성장 ===== -->
-  <section id="growth">
+  <section class="page" id="growth">
     <div class="sec-head"><div class="eyebrow">GROWTH</div><h2>성장 · 특성 마스터리</h2><p>가장 먼저 열리고, 끝까지 꾸준히 올리는 기본 능력치예요.</p></div>
 
     <div class="g">
@@ -381,10 +392,9 @@
     </div>
   </section>
 
-  <div class="divider"></div>
 
   <!-- ===== 장비 ===== -->
-  <section id="equip">
+  <section class="page" id="equip">
     <div class="sec-head"><div class="eyebrow">EQUIPMENT</div><h2>장비</h2><p>사냥에서 주운 장비를 끼고, 강화하고, 옵션을 다듬어 완성합니다.</p></div>
 
     <div class="g">
@@ -425,10 +435,9 @@
     </div>
   </section>
 
-  <div class="divider"></div>
 
   <!-- ===== 연구 ===== -->
-  <section id="research">
+  <section class="page" id="research">
     <div class="sec-head"><div class="eyebrow">RESEARCH</div><h2>연구 · 도감</h2><p>몬스터를 잡아 얻은 <b>영혼석</b>으로 스킬을 얻는 곳이에요.</p></div>
 
     <div class="g">
@@ -452,10 +461,9 @@
     </div>
   </section>
 
-  <div class="divider"></div>
 
   <!-- ===== 스킬 ===== -->
-  <section id="skill">
+  <section class="page" id="skill">
     <div class="sec-head"><div class="eyebrow">SKILL</div><h2>스킬</h2><p>추출한 스킬을 장착하고 강화합니다.</p></div>
     <div class="g rev">
       <div class="shots"><figure><img src="img/ko/skill.jpg" alt="스킬 관리" loading="lazy" width="540" height="1080"><figcaption>스킬 관리 · 프리셋 P1~P3</figcaption></figure></div>
@@ -472,10 +480,9 @@
     </div>
   </section>
 
-  <div class="divider"></div>
 
   <!-- ===== 주점 ===== -->
-  <section id="tavern">
+  <section class="page" id="tavern">
     <div class="sec-head"><div class="eyebrow">MERCENARY</div><h2>주점 · 용병</h2><p>기사 옆에서 함께 싸울 동료를 고용합니다.</p></div>
     <div class="g">
       <div class="shots two">
@@ -499,10 +506,9 @@
     </div>
   </section>
 
-  <div class="divider"></div>
 
   <!-- ===== 모험 ===== -->
-  <section id="adventure">
+  <section class="page" id="adventure">
     <div class="sec-head"><div class="eyebrow">ADVENTURE</div><h2>모험 · 던전 · 탑</h2><p>성장 재료가 모자랄 때 찾아가는 곳. <b>입장권과 횟수는 클리어했을 때만 줄어드니</b> 져도 손해가 없어요.</p></div>
     <div class="g rev">
       <div class="shots"><figure><img src="img/ko/adventure.jpg" alt="모험 던전" loading="lazy" width="540" height="1080"><figcaption>던전 모험 · 소탕</figcaption></figure></div>
@@ -543,10 +549,9 @@
     </div>
   </section>
 
-  <div class="divider"></div>
 
   <!-- ===== 승급·명예 ===== -->
-  <section id="promotion">
+  <section class="page" id="promotion">
     <div class="sec-head"><div class="eyebrow">PROMOTION · HONOR</div><h2>승급 시련 · 명예</h2><p>전투력을 <b>몇 배로</b> 뛰게 하는 가장 큰 성장. 중반 이후의 핵심 목표입니다.</p></div>
     <div class="g">
       <div class="shots two">
@@ -580,10 +585,9 @@
     </div>
   </section>
 
-  <div class="divider"></div>
 
   <!-- ===== 문양 ===== -->
-  <section id="emblem">
+  <section class="page" id="emblem">
     <div class="sec-head"><div class="eyebrow">EMBLEM</div><h2>능력 문양</h2><p>장비 칸마다 하나씩 끼우는 또 하나의 성장 요소예요.</p></div>
     <div class="g">
       <div class="shots"><figure><img src="img/ko/emblem.jpg" alt="문양 관리" loading="lazy" width="540" height="1080"><figcaption>문양 관리 · 프리셋 1~3</figcaption></figure></div>
@@ -600,10 +604,9 @@
     </div>
   </section>
 
-  <div class="divider"></div>
 
   <!-- ===== 코스튬·축복·기타 ===== -->
-  <section id="extra">
+  <section class="page" id="extra">
     <div class="sec-head"><div class="eyebrow">COSTUME · BLESSING</div><h2>코스튬 · 축복 · 내 능력치</h2><p>놓치기 쉬운 작은 성장들을 모았어요.</p></div>
     <div class="g rev">
       <div class="shots two">
@@ -646,10 +649,9 @@
     </div>
   </section>
 
-  <div class="divider"></div>
 
   <!-- ===== FAQ ===== -->
-  <section id="faq">
+  <section class="page" id="faq">
     <div class="sec-head"><div class="eyebrow">STUCK?</div><h2>막혔을 때 체크리스트</h2><p>스테이지·던전·시련이 안 깨진다면 아래를 하나씩 확인해 보세요.</p></div>
     <div class="faq">
       <details open><summary>보스를 못 이기겠어요</summary>
@@ -697,20 +699,49 @@
 <script>
 (function () {
   const links = [...document.querySelectorAll('.toc a')];
-  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const pages = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
   const bar = document.querySelector('.toc .wrap');
-  let cur = null;
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => {
-      if (!e.isIntersecting) return;
-      const a = links.find(l => l.getAttribute('href') === '#' + e.target.id);
-      if (!a || a === cur) return;
-      if (cur) cur.classList.remove('on');
-      cur = a; a.classList.add('on');
-      bar.scrollTo({ left: a.getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft - 16, behavior: 'smooth' });
+  const label = a => a.textContent.trim();
+  pages.forEach((pg, i) => {
+    const prev = links[i - 1], next = links[i + 1];
+    const nav = document.createElement('nav');
+    nav.className = 'pager';
+    nav.innerHTML = (prev ? `<a href="${prev.getAttribute('href')}"><small>◀ 이전</small>${label(prev)}</a>` : '<a class="empty"></a>')
+                  + (next ? `<a class="next" href="${next.getAttribute('href')}"><small>다음 ▶</small>${label(next)}</a>` : '<a class="next" href="#overview"><small>처음으로 ▲</small>한눈에 보기</a>');
+    pg.appendChild(nav);
+  });
+  // 안쪽 요소 id(예: #adventure 표) → 그 요소가 든 탭
+  function pageOf(id) {
+    const el = id && document.getElementById(id);
+    if (!el) return null;
+    return pages.find(p => p === el || p.contains(el)) || null;
+  }
+  function show(id, scroll) {
+    const pg = pageOf(id) || pages[0];
+    pages.forEach(p => p.classList.toggle('show', p === pg));
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + pg.id;
+      a.classList.toggle('on', on);
+      if (on) bar.scrollTo({ left: a.getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft - 16, behavior: 'smooth' });
     });
-  }, { rootMargin: '-120px 0px -70% 0px' });
-  secs.forEach(s => io.observe(s));
+    if (scroll) {
+      const el = document.getElementById(id);
+      if (el && el !== pg) el.scrollIntoView({ block: 'start' });
+      else window.scrollTo(0, 0);
+    }
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    if (!id) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (!pageOf(id)) return;
+    e.preventDefault();
+    history.pushState(null, '', '#' + id);
+    show(id, true);
+  });
+  window.addEventListener('popstate', () => show(location.hash.slice(1), true));
+  show(location.hash.slice(1), !!location.hash);
 })();
 </script>
 </body>
